@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-creme-100 font-sans text-cacau-900 antialiased;
+    font-feature-settings: 'ss01', 'kern';
+  }
+
+  ::selection {
+    @apply bg-rosa-300 text-cacau-900;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-cereja-500;
+  }
+
+  img {
+    @apply select-none;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-10;
+  }
+
+  /* Rótulo pequeno em caixa-alta, com fio rosa à esquerda */
+  .rotulo {
+    @apply inline-flex items-center gap-3 font-sans text-[11px] font-semibold uppercase tracking-label;
+  }
+  .rotulo::before {
+    content: '';
+    @apply block h-px w-8 bg-rosa-500;
+  }
+
+  .titulo-secao {
+    @apply font-display text-[2.15rem] font-light leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[3.5rem];
+    font-variation-settings: 'opsz' 144;
+  }
+
+  /* Botões */
+  .btn-primario,
+  .btn-contorno-claro,
+  .btn-escuro {
+    @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.14em] transition-all duration-300 ease-suave;
+  }
+  .btn-primario {
+    @apply bg-cereja-500 text-creme-50 hover:bg-cereja-600 active:scale-[0.98];
+  }
+  .btn-contorno-claro {
+    @apply border border-creme-100/40 text-creme-50 hover:border-creme-50 hover:bg-creme-50 hover:text-cacau-900;
+  }
+  .btn-escuro {
+    @apply bg-cacau-900 text-creme-50 hover:bg-cacau-700 active:scale-[0.98];
+  }
+  .seta {
+    @apply transition-transform duration-300 ease-suave;
+  }
+  a:hover > .seta,
+  a:hover .seta {
+    @apply translate-x-1;
+  }
+}
+
+/* ---------- Revelação suave durante a rolagem ---------- */
+.revelar {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--atraso, 0ms);
+}
+.revelar.visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* Zoom lento da foto principal */
+@keyframes aproximar {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.foto-entrada {
+  animation: aproximar 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Entrada do aviso antes do WhatsApp */
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+.aviso-entrada {
+  animation: surgir 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Textura sutil de papel nos fundos escuros */
+.textura {
+  position: relative;
+  isolation: isolate;
+}
+.textura::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Barra de categorias sem barra de rolagem visível */
+.sem-scrollbar {
+  scrollbar-width: none;
+}
+.sem-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .revelar { opacity: 1; transform: none; transition: none; }
+  .foto-entrada, .aviso-entrada { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
