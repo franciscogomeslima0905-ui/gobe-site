@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowDown, ShoppingBag } from 'lucide-react';
 import IconeWhatsApp from '../ui/IconeWhatsApp';
 import AvisoAtendimento from '../ui/AvisoAtendimento';
-import StatusAberto from '../ui/StatusAberto';
+import ProximaEntrega from '../ui/ProximaEntrega';
 import { linkPedido, linkWhatsApp } from '../../utils/whatsapp';
 
 export default function Hero() {
@@ -13,7 +13,7 @@ export default function Hero() {
       {/* Aviso bem visível logo na abertura */}
       <div className="container-site pt-[88px] sm:pt-[96px]">
         <div className="mb-4 flex justify-center">
-          <StatusAberto />
+          <ProximaEntrega />
         </div>
         <AvisoAtendimento className="mx-auto max-w-3xl" />
       </div>

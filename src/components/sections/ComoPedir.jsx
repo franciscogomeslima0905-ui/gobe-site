@@ -1,4 +1,5 @@
-import { ArrowRight, CalendarCheck, CakeSlice, Send, ShoppingBag } from 'lucide-react';
+import { ArrowRight, Bike, CalendarCheck, CakeSlice, Send, ShoppingBag } from 'lucide-react';
+import { SITE } from '../../config/site';
 import Revelar from '../ui/Revelar';
 import IconeWhatsApp from '../ui/IconeWhatsApp';
 import { linkPedido, linkWhatsApp } from '../../utils/whatsapp';
@@ -68,6 +69,19 @@ export default function ComoPedir() {
               Pedir pelo WhatsApp
             </a>
           </div>
+        </Revelar>
+
+        {/* Área e taxa de entrega */}
+        <Revelar className="mt-4 flex items-start gap-4 bg-creme-50 p-5 ring-1 ring-cacau-900/10 sm:items-center sm:px-8">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-rosa-300 text-cereja-600">
+            <Bike size={20} strokeWidth={1.75} />
+          </span>
+          <p className="text-[14px] leading-relaxed text-cacau-700">
+            <strong className="font-semibold text-cacau-900">Entregamos em {SITE.entrega.cidades}</strong>
+            <span className="text-cacau-500"> · </span>
+            taxa de <strong className="font-semibold text-cereja-600">{SITE.entrega.taxa}</strong>
+            <span className="block text-[13px] text-cacau-500">Bairros: {SITE.entrega.bairros}.</span>
+          </p>
         </Revelar>
       </div>
     </section>

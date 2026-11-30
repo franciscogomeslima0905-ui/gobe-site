@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import Revelar from '../ui/Revelar';
 import CartaoProduto from '../menu/CartaoProduto';
-import { CATEGORIAS } from '../../data/produtos';
+import { useCardapio } from '../../hooks/useCardapio';
 
 export default function Cardapio() {
-  const [ativa, setAtiva] = useState(CATEGORIAS[0].id);
+  const CATEGORIAS = useCardapio(); // preços e produtos ativos vêm do sistema
+  const [ativa, setAtiva] = useState(CATEGORIAS[0]?.id);
 
   // Destaca a categoria visível na barra de navegação
   useEffect(() => {
@@ -19,7 +20,7 @@ export default function Cardapio() {
     );
     blocos.forEach((b) => observer.observe(b));
     return () => observer.disconnect();
-  }, []);
+  }, [CATEGORIAS]);
 
   return (
     <section id="cardapio" className="bg-creme-100 pb-20 pt-20 sm:pb-28 sm:pt-28">

@@ -26,6 +26,13 @@ export const SITE = {
   antecedencia:
     'Não trabalhamos com pronta entrega: faça seu pedido com 1 dia de antecedência.',
 
+  // Área e taxa de entrega (aparece na seção "Como pedir")
+  entrega: {
+    cidades: 'Tramandaí e Imbé',
+    bairros: 'Centro de Tramandaí, Centro de Imbé, Tiroleza, Zona Nova, Beira-Mar e Barra (de Tramandaí e de Imbé)',
+    taxa: 'R$ 0,80 por km',
+  },
+
   mensagemPadrao: 'Olá! Vim pelo site da GOBÊ e gostaria de fazer um pedido.',
 
   // Página de pedidos online (o pedido cai direto no sistema da GOBÊ)

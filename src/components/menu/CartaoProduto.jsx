@@ -12,12 +12,20 @@ export default function CartaoProduto({ produto, grande = false }) {
         <div className="relative aspect-square w-[62%]">
           <span aria-hidden="true" className="absolute inset-0 translate-x-[5%] translate-y-[6%] rounded-full bg-rosa-300" />
           <div className="relative h-full w-full overflow-hidden rounded-full">
-            <img
-              src={produto.imagem}
-              alt={`${produto.nome} — GOBÊ Confeitaria`}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-[1200ms] ease-suave group-hover:scale-[1.08]"
-            />
+            {produto.imagem ? (
+              <img
+                src={produto.imagem}
+                alt={`${produto.nome} — GOBÊ Confeitaria`}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-[1200ms] ease-suave group-hover:scale-[1.08]"
+              />
+            ) : (
+              // Produto novo, ainda sem foto: selo com o monograma da marca
+              <div className="flex h-full w-full flex-col items-center justify-center bg-cacau-900 text-creme-100">
+                <span className="font-display text-[3.2rem] font-light italic leading-none text-rosa-300">GB</span>
+                <span className="mt-2 text-[10px] font-bold uppercase tracking-[0.3em] text-creme-200/70">GOBÊ</span>
+              </div>
+            )}
           </div>
         </div>
         {produto.destaque && (
@@ -38,7 +46,8 @@ export default function CartaoProduto({ produto, grande = false }) {
           </h4>
 
           {/* Preço em destaque */}
-          <p className="shrink-0 whitespace-nowrap text-cereja-500" aria-label={`Preço: ${formatarPreco(produto.preco)}`}>
+          <p className="shrink-0 whitespace-nowrap text-right text-cereja-500" aria-label={`Preço: ${produto.aPartirDe ? 'a partir de ' : ''}${formatarPreco(produto.preco)}`}>
+            {produto.aPartirDe && <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-cacau-500">a partir de</span>}
             <span className="mr-0.5 align-top text-[12px] font-bold">R$</span>
             <span className={`font-display font-semibold leading-none ${grande ? 'text-[2.1rem]' : 'text-[1.8rem]'}`}>
               {reais}

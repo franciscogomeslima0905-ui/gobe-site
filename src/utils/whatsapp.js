@@ -9,7 +9,7 @@ export function linkWhatsApp(mensagem = SITE.mensagemPadrao) {
 export function linkProduto(produto) {
   const mensagem =
     `Olá! Vim pelo site da GOBÊ e quero experimentar: *${produto.nome}* ` +
-    `(${formatarPreco(produto.preco)}). Pode me passar as informações para o pedido?`;
+    `(${produto.aPartirDe ? "a partir de " : ""}${formatarPreco(produto.preco)}). Pode me passar as informações para o pedido?`;
   return linkWhatsApp(mensagem);
 }
 
