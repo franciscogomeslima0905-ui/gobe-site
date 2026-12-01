@@ -125,6 +125,42 @@
   display: none;
 }
 
+
+/* ---------- Decoração de Natal ---------- */
+@keyframes natal-piscar {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px currentColor); }
+  50% { opacity: 0.35; filter: none; }
+}
+.natal-piscar { animation: natal-piscar 1.8s ease-in-out infinite; }
+
+@keyframes natal-brilho {
+  0%, 100% { filter: drop-shadow(0 0 3px #F5C542); }
+  50% { filter: drop-shadow(0 0 10px #F5C542); }
+}
+.natal-brilho { animation: natal-brilho 2.4s ease-in-out infinite; }
+
+@keyframes natal-neve {
+  from { transform: translateY(-10px); opacity: 0; }
+  10% { opacity: 0.7; }
+  to { transform: translateY(95vh); opacity: 0; }
+}
+.natal-neve { animation: natal-neve 12s linear infinite; opacity: 0; }
+
+/* O trenó atravessa o céu e espera um pouco antes de passar de novo */
+@keyframes natal-voar {
+  0% { transform: translate(-30vw, 0); }
+  15% { transform: translate(5vw, -12px); }
+  30% { transform: translate(40vw, 6px); }
+  45% { transform: translate(75vw, -10px); }
+  60%, 100% { transform: translate(115vw, 0); }
+}
+.natal-voar { left: 0; animation: natal-voar 26s linear infinite; opacity: 0.85; }
+
+@media (prefers-reduced-motion: reduce) {
+  .natal-piscar, .natal-brilho, .natal-neve { animation: none; opacity: 1; }
+  .natal-neve, .natal-voar { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .revelar { opacity: 1; transform: none; transition: none; }

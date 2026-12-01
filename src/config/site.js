@@ -36,7 +36,7 @@ export const SITE = {
   mensagemPadrao: 'Olá! Vim pelo site da GOBÊ e gostaria de fazer um pedido.',
 
   // Página de pedidos online (o pedido cai direto no sistema da GOBÊ)
-  pedidoOnline: 'https://gobegestao.netlify.app/pedir',
+  pedidoOnline: 'https://gobesistema.netlify.app/pedir',
 
   frase:
     'Confeitaria artesanal feita com dedicação, carinho e ingredientes selecionados.',
