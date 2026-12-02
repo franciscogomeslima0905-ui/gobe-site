@@ -72,6 +72,9 @@ function juntar(sistema) {
   return categorias.filter((c) => c.produtos.length);
 }
 
+/** Combos que já têm foto em /public/images/combos/<id>.jpg (combo novo sem foto mostra o selo 🎁) */
+const FOTOS_COMBOS = ['duplinha-do-amor', 'casal-perfeito', 'dupla-tentacao', 'trio-da-felicidade', 'surto-de-chocolate', 'familia-gobe'];
+
 export function useCardapio() {
   const [categorias, setCategorias] = useState(CATEGORIAS);
   useEffect(() => {
@@ -90,7 +93,7 @@ export function useCardapio() {
             nome: c.name,
             preco: c.price,
             precoNormal: c.normal > c.price ? c.normal : null,
-            imagem: null,
+            imagem: FOTOS_COMBOS.includes(c.id) ? `/images/combos/${c.id}.jpg` : null,
             destaque: c.normal > c.price ? `Economize ${(c.normal - c.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}` : 'Combo',
             descricao: textoCombo(c),
           })),
