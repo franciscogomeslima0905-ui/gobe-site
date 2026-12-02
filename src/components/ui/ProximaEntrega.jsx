@@ -3,7 +3,7 @@ import { SITE } from '../../config/site';
 import { buscarCardapioSistema } from '../../utils/sistema';
 
 const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
-const SEM_ENTREGA = [2, 4]; // terça e quinta
+const SEM_ENTREGA = []; // dias sem entrega (getDay: 0 = domingo). Hoje: entrega todos os dias
 
 /** Data de hoje (AAAA-MM-DD) no horário de Tramandaí - RS */
 const hojeISO = () => new Intl.DateTimeFormat('en-CA', { timeZone: SITE.fusoHorario }).format(new Date());

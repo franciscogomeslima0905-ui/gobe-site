@@ -26,6 +26,9 @@ export function buscarCardapioSistema() {
           ? {
               produtos: d.products.map((p) => ({ ...p, price: Number(p.price) })),
               dias: Array.isArray(d.days) ? d.days : [],
+              combos: Array.isArray(d.combos)
+                ? d.combos.map((c) => ({ ...c, price: Number(c.price), normal: Number(c.normal), trad: Number(c.trad) || 0, rech: Number(c.rech) || 0 }))
+                : [],
             }
           : null,
       )

@@ -8,7 +8,7 @@ export function linkWhatsApp(mensagem = SITE.mensagemPadrao) {
 /** Mensagem automática personalizada para cada produto. */
 export function linkProduto(produto) {
   const mensagem =
-    `Olá! Vim pelo site da GOBÊ e quero experimentar: *${produto.nome}* ` +
+    `Olá! Vim pelo site da GOBÊ e quero ${produto.combo ? 'o combo' : 'experimentar'}: *${produto.nome}* ` +
     `(${produto.aPartirDe ? "a partir de " : ""}${formatarPreco(produto.preco)}). Pode me passar as informações para o pedido?`;
   return linkWhatsApp(mensagem);
 }
@@ -16,6 +16,11 @@ export function linkProduto(produto) {
 /** Link para a página de pedidos online (opcionalmente já com o produto escolhido). */
 export function linkPedido(produtoId) {
   return produtoId ? `${SITE.pedidoOnline}?item=${encodeURIComponent(produtoId)}` : SITE.pedidoOnline;
+}
+
+/** Link para a página de pedidos já com o combo no carrinho. */
+export function linkPedidoCombo(comboId) {
+  return `${SITE.pedidoOnline}?combo=${encodeURIComponent(comboId)}`;
 }
 
 export function formatarPreco(valor) {

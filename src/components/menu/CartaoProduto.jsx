@@ -1,6 +1,6 @@
 import { ArrowUpRight, ShoppingBag } from 'lucide-react';
 import IconeWhatsApp from '../ui/IconeWhatsApp';
-import { formatarPreco, linkPedido, linkProduto } from '../../utils/whatsapp';
+import { formatarPreco, linkPedido, linkPedidoCombo, linkProduto } from '../../utils/whatsapp';
 
 export default function CartaoProduto({ produto, grande = false }) {
   const [reais, centavos] = formatarPreco(produto.preco).replace('R$', '').trim().split(',');
@@ -22,8 +22,8 @@ export default function CartaoProduto({ produto, grande = false }) {
             ) : (
               // Produto novo, ainda sem foto: selo com o monograma da marca
               <div className="flex h-full w-full flex-col items-center justify-center bg-cacau-900 text-creme-100">
-                <span className="font-display text-[3.2rem] font-light italic leading-none text-rosa-300">GB</span>
-                <span className="mt-2 text-[10px] font-bold uppercase tracking-[0.3em] text-creme-200/70">GOBÊ</span>
+                <span className="font-display text-[3.2rem] font-light italic leading-none text-rosa-300">{produto.combo ? '🎁' : 'GB'}</span>
+                <span className="mt-2 text-[10px] font-bold uppercase tracking-[0.3em] text-creme-200/70">{produto.combo ? 'Combo' : 'GOBÊ'}</span>
               </div>
             )}
           </div>
@@ -48,6 +48,9 @@ export default function CartaoProduto({ produto, grande = false }) {
           {/* Preço em destaque */}
           <p className="shrink-0 whitespace-nowrap text-right text-cereja-500" aria-label={`Preço: ${produto.aPartirDe ? 'a partir de ' : ''}${formatarPreco(produto.preco)}`}>
             {produto.aPartirDe && <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-cacau-500">a partir de</span>}
+            {produto.precoNormal && (
+              <s className="block text-[12px] font-semibold text-cacau-500/80">{formatarPreco(produto.precoNormal)}</s>
+            )}
             <span className="mr-0.5 align-top text-[12px] font-bold">R$</span>
             <span className={`font-display font-semibold leading-none ${grande ? 'text-[2.1rem]' : 'text-[1.8rem]'}`}>
               {reais}
@@ -64,7 +67,7 @@ export default function CartaoProduto({ produto, grande = false }) {
         </div>
 
         <a
-          href={linkPedido(produto.id)}
+          href={produto.combo ? linkPedidoCombo(produto.id) : linkPedido(produto.id)}
           className={`btn-primario mt-6 w-full justify-between whitespace-nowrap ${grande ? '!px-5 !tracking-[0.1em] sm:!px-7 sm:!tracking-[0.14em]' : '!px-5 !tracking-[0.1em] xl:justify-center'}`}
           aria-label={`Pedir ${produto.nome} pelo site`}
         >

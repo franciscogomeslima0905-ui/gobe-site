@@ -76,8 +76,36 @@ export function useCardapio() {
   const [categorias, setCategorias] = useState(CATEGORIAS);
   useEffect(() => {
     buscarCardapioSistema().then((d) => {
-      if (d && d.produtos.length) setCategorias(juntar(d.produtos));
+      if (!d || !d.produtos.length) return;
+      const cats = juntar(d.produtos);
+      // Combos (vêm do sistema, em Produtos e configurações › Combos)
+      if (d.combos.length) {
+        cats.unshift({
+          id: 'combos',
+          nome: 'Combos',
+          chamada: 'Mais brownies, preço especial. Você escolhe os sabores dos recheadíssimos.',
+          produtos: d.combos.map((c) => ({
+            id: c.id,
+            combo: true,
+            nome: c.name,
+            preco: c.price,
+            precoNormal: c.normal > c.price ? c.normal : null,
+            imagem: null,
+            destaque: c.normal > c.price ? `Economize ${(c.normal - c.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}` : 'Combo',
+            descricao: textoCombo(c),
+          })),
+        });
+      }
+      setCategorias(cats);
     });
   }, []);
   return categorias;
+}
+
+/** "2 tradicionais + 1 recheadíssimo" */
+function textoCombo(c) {
+  const partes = [];
+  if (c.trad) partes.push(`${c.trad} ${c.trad > 1 ? 'brownies tradicionais' : 'brownie tradicional'}`);
+  if (c.rech) partes.push(`${c.rech} ${c.rech > 1 ? 'recheadíssimos' : 'recheadíssimo'}`);
+  return partes.join(' + ') + '.';
 }
