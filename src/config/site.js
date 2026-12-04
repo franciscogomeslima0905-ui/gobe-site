@@ -26,6 +26,9 @@ export const SITE = {
   antecedencia:
     'Não trabalhamos com pronta entrega: faça seu pedido com 1 dia de antecedência.',
 
+  // Grupo de clientes no WhatsApp (novidades e promoções)
+  grupoWhatsApp: 'https://chat.whatsapp.com/G8nwCp2SlG03Bc7DqZdCkn',
+
   // Área e taxa de entrega (aparece na seção "Como pedir")
   entrega: {
     cidades: 'Tramandaí e Imbé',

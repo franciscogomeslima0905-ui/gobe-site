@@ -63,6 +63,27 @@ export default function Contato() {
                 <ArrowRight size={20} strokeWidth={1.5} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
 
+              {/* Grupo de clientes no WhatsApp */}
+              {SITE.grupoWhatsApp && (
+                <a
+                  href={SITE.grupoWhatsApp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-3 bg-[#1F8F4E] p-4 text-white sm:gap-4 sm:p-6 transition-colors duration-300 hover:bg-[#177A41]"
+                >
+                  <span className="flex min-w-0 items-center gap-3 sm:gap-4">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center sm:h-12 sm:w-12 border border-white/30">
+                      <IconeWhatsApp className="h-6 w-6" />
+                    </span>
+                    <span>
+                      <span className="block text-[11px] font-semibold uppercase tracking-label text-white/75">Grupo de clientes</span>
+                      <span className="mt-1 block whitespace-nowrap font-display text-[1.15rem] font-normal sm:text-[1.45rem]">Entrar no grupo</span>
+                    </span>
+                  </span>
+                  <ArrowRight size={20} strokeWidth={1.5} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+                </a>
+              )}
+
               {/* Instagram — preencha SITE.instagram em src/config/site.js */}
               {SITE.instagram ? (
                 <a

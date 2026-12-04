@@ -1,4 +1,4 @@
-import { ArrowRight, Bike, CalendarCheck, CakeSlice, Send, ShoppingBag } from 'lucide-react';
+import { ArrowRight, Bike, CalendarCheck, CakeSlice, Send, ShoppingBag, Users } from 'lucide-react';
 import { SITE } from '../../config/site';
 import Revelar from '../ui/Revelar';
 import IconeWhatsApp from '../ui/IconeWhatsApp';
@@ -70,6 +70,28 @@ export default function ComoPedir() {
             </a>
           </div>
         </Revelar>
+
+        {/* Grupo do WhatsApp */}
+        {SITE.grupoWhatsApp && (
+          <Revelar>
+            <a
+              href={SITE.grupoWhatsApp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-4 flex items-center gap-4 bg-[#1F8F4E] p-5 text-white transition-colors duration-300 hover:bg-[#177A41] sm:px-8"
+            >
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/15">
+                <Users size={20} strokeWidth={1.75} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold">Entre no grupo da GOBÊ no WhatsApp</span>
+                <span className="block text-[13px] text-white/80">Novidades, combos e promoções em primeira mão 🍫</span>
+              </span>
+              <span className="hidden shrink-0 text-[12px] font-bold uppercase tracking-[0.18em] sm:block">Entrar</span>
+              <ArrowRight size={18} strokeWidth={1.5} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
+          </Revelar>
+        )}
 
         {/* Área e taxa de entrega */}
         <Revelar className="mt-4 flex items-start gap-4 bg-creme-50 p-5 ring-1 ring-cacau-900/10 sm:items-center sm:px-8">
