@@ -27,6 +27,9 @@ export default function ComoPedir() {
             <p className="mt-3 max-w-md text-[15px] leading-relaxed text-creme-100/85">
               Leva menos de 1 minuto e o pedido chega direto para a gente. Depois confirmamos tudo com você.
             </p>
+            <p className="mt-4 inline-block bg-creme-50/15 px-3 py-2 text-[13.5px] font-semibold text-creme-50">
+              🎉 Primeira compra pelo site? Ganhe 5% de desconto automático!
+            </p>
 
             <ol className="mt-7 grid grid-cols-3 gap-2 sm:gap-4">
               {PASSOS.map((p, i) => (

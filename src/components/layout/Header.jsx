@@ -40,7 +40,7 @@ export default function Header() {
         </a>
 
         <nav aria-label="Menu principal" className="hidden lg:block">
-          <ul className="flex items-center gap-9">
+          <ul className="flex items-center gap-5 xl:gap-9">
             {NAV.map((item) => (
               <li key={item.id}>
                 <a

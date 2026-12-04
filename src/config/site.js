@@ -49,6 +49,26 @@ export const NAV = [
   { id: 'inicio', label: 'Início' },
   { id: 'como-pedir', label: 'Como pedir' },
   { id: 'cardapio', label: 'Nosso cardápio' },
+  { id: 'fidelidade', label: 'Fidelidade' },
+  { id: 'encomendas', label: 'Encomendas' },
   { id: 'sobre', label: 'Sobre nós' },
   { id: 'contato', label: 'Contato' },
+];
+
+// =============================================================
+//  CARTÃO FIDELIDADE
+// =============================================================
+export const FIDELIDADE = {
+  meta: 4, // quantas fatias para ganhar o prêmio
+  premio: 'uma caixinha de mini brownies sabor sortido',
+};
+
+// =============================================================
+//  ELOGIOS DE CLIENTES (mensagens reais recebidas no WhatsApp)
+//  Para adicionar um novo, é só colocar outra linha entre aspas.
+// =============================================================
+export const ELOGIOS = [
+  'Adoreii o brownie! 😋 Textura ótima e na medida certa. Dá pra perceber o carinho no preparo. Arrasaram! 👏🏻',
+  'Maravilhoso, com certeza vou pedir mais vezes!',
+  'Baaah, muito bom! Tem mais aí? Faz 4 pra mim 😄',
 ];
