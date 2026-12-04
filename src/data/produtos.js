@@ -50,9 +50,7 @@ export const CATEGORIAS = [
         id: 'mini-brownies',
         nome: 'Mini brownies',
         preco: 10.0,
-        // Sem foto ainda: aparece o selo GB. Quando tiver, salve como
-        // /public/images/mini-brownies.jpg e troque null por '/images/mini-brownies.jpg'
-        imagem: null,
+        imagem: '/images/mini-brownies.jpg',
         destaque: 'Novidade',
         descricao: 'Mini brownies para beliscar, dividir ou presentear.',
         opcoes: 'Sabores sortidos por R$ 10,00 ou escolha os sabores por + R$ 2,00.',
